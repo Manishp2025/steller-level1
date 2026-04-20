@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stellar Testnet Wallet</title>
+    <!-- Google Fonts for premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="navbar">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 22H22L12 2Z" fill="url(#paint0_linear)"/>
+            <defs>
+              <linearGradient id="paint0_linear" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00F0FF"/>
+                <stop offset="1" stop-color="#7000FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1>Stellar Nexus</h1>
+        </div>
+        <button id="connect-btn" class="glass-btn primary">Connect Freighter</button>
+      </header>
+
+      <main class="dashboard">
+        <!-- Balance Card -->
+        <section class="card balance-card">
+          <h2>Account Balance</h2>
+          <div class="balance-display">
+            <span class="amount" id="xlm-balance">0.00</span>
+            <span class="currency">XLM</span>
+          </div>
+          <div class="address-container">
+            <span class="label">Connected Address:</span>
+            <span class="address" id="wallet-address">Not Connected</span>
+          </div>
+        </section>
+
+        <!-- Transfer Card -->
+        <section class="card transfer-card">
+          <h2>Send Transaction</h2>
+          <form id="transfer-form">
+            <div class="input-group">
+              <label for="destination">Destination Address (Testnet)</label>
+              <input type="text" id="destination" placeholder="G..." autocomplete="off">
+            </div>
+            <div class="input-group">
+              <label for="amount">Amount (XLM)</label>
+              <input type="number" id="amount" step="0.0000001" min="0" placeholder="1.0" autocomplete="off">
+            </div>
+            <button type="submit" id="send-btn" class="glass-btn primary" disabled>Send XLM</button>
+          </form>
+        </section>
+      </main>
+      
+      <!-- Status Feedback -->
+      <div id="status-panel" class="status-panel hidden">
+        <p id="status-message"></p>
+        <a id="tx-link" href="#" target="_blank" class="hidden">View on Stellar Expert</a>
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
